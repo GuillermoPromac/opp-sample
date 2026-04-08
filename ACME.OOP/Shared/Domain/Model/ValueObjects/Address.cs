@@ -21,7 +21,7 @@ public record Address
     /// <param name="stateOrRegion">the state or region, which can be null or blank</param>
     /// <param name="postalCode">the postal code, which must not be null or blank</param>
     /// <param name="country">the country name, which must not be null or blank</param>
-    /// <exception cref="ArgumentException">thrown when any of the required parameters are  </exception>
+    /// <exception cref="ArgumentException">thrown when any of the required parameters are null or blank</exception>
     public Address (string street, string number, string city, string? stateOrRegion, string postalCode, string country)
     {
         if (string.IsNullOrWhiteSpace(street) )
@@ -43,9 +43,9 @@ public record Address
     }
     
     /// <summary>
-    /// Return 
+    /// Returns a string representation of the address in a standard format.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>A string in the format "Street Number, City, StateOrRegion, PostalCode, Country". The StateOrRegion part is included only if it is not null or blank.</returns>
     public override string ToString() => $"{Street} {Number}, {City}, {(string.IsNullOrWhiteSpace(StateOrRegion) ? "" : StateOrRegion + ", ")}{PostalCode}, {Country}";
 
 }
